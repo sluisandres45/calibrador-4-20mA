@@ -18,7 +18,7 @@ Calibrador portátil de hardware libre y bajo costo para **medir y simular** laz
 - **Costo total de materiales:** **S/ 71.30**, aproximadamente USD 20.00, frente a equipos comerciales como el Fluke 705.
 
 ## Prototipo Final
-<img src="prototipo_final.jpg" alt="Foto del prototipo final" width="360">
+<img src="prototipo_final.jpeg" alt="Foto del prototipo final" width="360">
 
 ## Arquitectura y Hardware
 - **Alimentación dual:** 2 baterías de 9 V en serie de 18 V nominales + 2 reguladores LM2596 para un riel analógico de **12.0 V** y un riel digital de **5.0 V**.
