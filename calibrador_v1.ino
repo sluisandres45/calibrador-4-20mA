@@ -9,41 +9,43 @@ const int analogOutPin = 3;     // PWM Voltaje
 const int mAOutPin = 5;         // PWM Corriente
 const int buttonPin = 7;        // Pulsador
 
-// Nuevos pines para los LEDs indicadores
+// Pines para los LEDs indicadores
 const int voltageLedPin = 8;    // LED que enciende en modo Voltaje
 const int currentLedPin = 9;    // LED que enciende en modo Corriente
 
-int sensorValue = 0;          
+const uint8_t DISPLAY_BRIGHTNESS = 2;   // 0 (mínimo) a 7 (máximo)
+
+int sensorValue = 0;
 int lastFilteredValue = 0;
-int outputValue = 0;          
+int outputValue = 0;
 int mAOut = 0;
 
-bool showVoltage = true;        // true = Voltaje (0-10V), false = Corriente (4-20mA)
-bool lastButtonState = HIGH;  
+bool showVoltage = true;        // true = Voltaje (0-10V), false = Corriente (0-21.4mA)
+bool lastButtonState = HIGH;
 
 void setup() {
   pinMode(analogOutPin, OUTPUT);
   pinMode(mAOutPin, OUTPUT);
   pinMode(buttonPin, INPUT_PULLUP);    // Botón con resistencia pull-up interna
-  
-  // Pines de los LEDs como salidas
+
+  // Configurar los pines de los LEDs como salidas
   pinMode(voltageLedPin, OUTPUT);
   pinMode(currentLedPin, OUTPUT);
-  
-  display.setBrightness(0x0f);      
+
+  display.setBrightness(DISPLAY_BRIGHTNESS);   // Brillo reducido
   Serial.begin(9600);
 }
 
 void loop() {
   // 1. Lectura del botón
   bool currentButtonState = digitalRead(buttonPin);
-  
+
   if (lastButtonState == HIGH && currentButtonState == LOW) {
     showVoltage = !showVoltage; // Alterna el modo
-    
+
     Serial.print(">>> CAMBIO DE MODO: ");
-    Serial.println(showVoltage ? "VOLTAJE (0-10V)" : "CORRIENTE (0-24mA)");
-    
+    Serial.println(showVoltage ? "VOLTAJE (0-10V)" : "CORRIENTE (0-21.4mA)");
+
     delay(150); // Anti-rebote
   }
   lastButtonState = currentButtonState;
@@ -62,17 +64,17 @@ void loop() {
   if (abs(rawValue - lastFilteredValue) > 3) {
     lastFilteredValue = rawValue;
     sensorValue = rawValue;
-    
+
     outputValue = map(sensorValue, 0, 1023, 0, 255);
-    mAOut = map(sensorValue, 0, 1023, 0, 255);
-    
+    mAOut = map(sensorValue, 0, 1023, 0, 255);   // 0 a 21.4 mA (escala completa)
+
     analogWrite(analogOutPin, outputValue);
     analogWrite(mAOutPin, mAOut);
   }
 
   // 4. Cálculos para el display
   int voltageVal = map(sensorValue, 0, 1023, 0, 1000);   // 0.00 a 10.00 V
-  int currentVal = map(sensorValue, 0, 1023, 0, 2400); // 0.00 a 24.00 mA
+  int currentVal = map(sensorValue, 0, 1023, 0, 2100);   // 0.00 a 21.00 mA
 
   // 5. Mostrar en el TM1637 según el modo activo
   if (showVoltage) {
