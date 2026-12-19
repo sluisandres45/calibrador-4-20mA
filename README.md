@@ -7,7 +7,7 @@
 - **Curso:** Instrumentación Industrial
 - **Docente:** Mg. Ing. Yonatan Carmen Aguirre
 - **Integrantes:**
-  - Chuye Salazar Luis Andres `1332022094@alumnos.unp.edu.pe`
+  - Chuye Salazar Luis Andres
   - Jimenez Castillo Yacson Joel
   - Rumiche Peña Christian Eduardo
 
