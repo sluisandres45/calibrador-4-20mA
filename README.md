@@ -17,7 +17,7 @@ Diseño, implementación y validación de un banco portátil de bajo costo para 
 El equipo opera en **modo simulador**, generando simultáneamente señales controladas de voltaje y corriente continua mediante un potenciómetro manual. Esto permite comprobar y verificar entradas analógicas de Controladores Lógicos Programables PLC y otros equipos receptores en campo, con un error relativo medio de 0.30% y un coeficiente de determinación $R^2 = 0.99998$.
 
 ## Prototipo Final
-![Foto del prototipo final](prototipo_final.jpg)
+![Foto del prototipo final](prototipo_final.jpeg)
 
 ## Hardware Utilizado
 - Arduino Nano
