@@ -12,7 +12,7 @@
   - Rumiche Peña Christian Eduardo
 
 ## Descripción del Proyecto
-Calibrador portátil de hardware libre y bajo costo para **medir y simular** lazos de corriente industriales de **4–20 mA**, bajo la norma IEC 60381-1, con rango diagnóstico extendido de **0–24 mA** según NAMUR NE43, orientado a automatización agroindustrial y verificación de entradas analógicas de PLC.
+Calibrador portátil de hardware libre y bajo costo para **simular** lazos de corriente industriales de **4–20 mA**, bajo la norma IEC 60381-1, con rango diagnóstico extendido de **0–24 mA** según NAMUR NE43, orientado a automatización agroindustrial y verificación de entradas analógicas de PLC.
 
 - **Validación frente a patrón UNI-T UT89XD con 15 lecturas:** error relativo medio **0.30%**, error medio respecto al span **0.27%**, recta $y = 1.0076x - 0.0503$ y $R^2 = 0.99998$.
 - **Costo total de materiales:** **S/ 71.30**, aproximadamente USD 20.00, frente a equipos comerciales como el Fluke 705.
@@ -23,7 +23,7 @@ Calibrador portátil de hardware libre y bajo costo para **medir y simular** laz
 ## Arquitectura y Hardware
 - **Alimentación dual:** 2 baterías de 9 V en serie de 18 V nominales + 2 reguladores LM2596 para un riel analógico de **12.0 V** y un riel digital de **5.0 V**.
 - **Etapa AFE / Lazo:** LM358N con $U_{1:A}$ como seguidor unitario hacia `A0` y $U_{1:B}$ como fuente de corriente controlada con filtro RC de $10\text{ k}\Omega$ y $100\ \mu\text{F}$, y resistencia sensora de $200\ \Omega$.
-- **Control y HMI:** Arduino Nano ATmega328P, display TM1637 con `CLK` en `D2` y `DIO` en `D4`, potenciómetro de $10\text{ k}\Omega$ en `A1` y pulsador selector en `D7` con antirrebote de 150 ms.
+- **Control y HMI:** Arduino Nano ATmega328P, display TM1637 con `CLK` en `D2` y `DIO` en `D4`, potenciómetro de $10\text{ k}\Omega$ en `A1` y pulsador en `D7` con antirrebote de 150 ms.
 
 ## Archivos del Repositorio
 | Archivo | Descripción | Licencia |
@@ -46,7 +46,7 @@ Calibrador portátil de hardware libre y bajo costo para **medir y simular** laz
 
 ## Uso Rápido y Seguridad
 1. Ajusta `LM1` a **12.0 V** y `LM2` a **5.0 V** antes de conectar el Arduino Nano y verifica que no supere 5.2 V.
-2. Usa el pulsador `S1` para alternar entre **Modo Medición** en serie con el lazo y **Modo Simulación** hacia el canal analógico del PLC.
+2. Conecta la salida del calibrador hacia el canal analógico del PLC y ajusta la corriente deseada con el potenciómetro en **Modo Simulación**.
 3. No conectes la salida activa en paralelo directo a 24 V sin carga en serie y respeta la caída máxima segura en `A0` menor a 5.0 V.
 
 ## Resultados de Calibración
@@ -65,5 +65,5 @@ Calibrador portátil de hardware libre y bajo costo para **medir y simular** laz
 ![16 mA](16%20mA.jpg)
 ![20 mA](20%20mA.jpg)
 
-## Video y Licencias
+## Video Final
 - **Video:** [Ver video](https://drive.google.com/drive/folders/1i16vZK-J-zXt21COWbjtwdxBKazAZUi5?usp=sharing)
