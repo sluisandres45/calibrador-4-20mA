@@ -67,4 +67,3 @@ Calibrador portátil de hardware libre y bajo costo para **medir y simular** laz
 
 ## Video y Licencias
 - **Video:** [Ver video](https://drive.google.com/drive/folders/1i16vZK-J-zXt21COWbjtwdxBKazAZUi5?usp=sharing)
-- **Documentación y esquemáticos:** CC BY 4.0 | **Firmware:** MIT
